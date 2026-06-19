@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مخبوزات المزادة | الطعم الطازج يومياً</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Cairo & Amiri) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bakery: {
+                            50: '#FDFBF7',  // بيج فاتح جداً للخلفيات
+                            100: '#F5EFEB', // بيج ناعم جداً
+                            200: '#EADBC8', // بيج دافئ
+                            300: '#DAC0A3', // بيج ذهبي
+                            400: '#B08968', // بني كراميل فاتح
+                            500: '#9C6644', // بني كاكاو متوسط
+                            600: '#7F5539', // بني دافئ عميق
+                            700: '#5C3F2B', // بني غامق
+                            800: '#432818', // بني داكن جداً
+                            900: '#2F1B10', // بني أسود كلاسيكي
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FDFBF7;
+        }
+        .hero-pattern {
+            background-color: #2F1B10;
+            background-image: radial-gradient(rgba(218, 192, 163, 0.15) 1px, transparent 0), radial-gradient(rgba(218, 192, 163, 0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5EFEB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B08968;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7F5539;
+        }
+    </style>
+</head>
+<body class="text-bakery-900 overflow-x-hidden">
+
+    <!-- Header Section -->
+    <header class="sticky top-0 z-40 bg-bakery-900 text-bakery-50 shadow-md border-b border-bakery-700">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center space-x-3 space-x-reverse">
+                <div class="bg-bakery-300 text-bakery-900 p-2.5 rounded-full flex items-center justify-center shadow-inner">
+                    <i class="fa-solid fa-wheat-awn text-xl md:text-2xl animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="font-amiri text-2xl md:text-3xl font-bold tracking-wide text-bakery-200">مخبوزات المزادة</h1>
+                    <p class="text-[10px] md:text-xs text-bakery-300 font-light -mt-1">نُخبز يومياً بحب وإتقان</p>
+                </div>
+            </a>
+
+            <!-- Navigation Actions -->
+            <div class="flex items-center gap-4">
+                <!-- Shopping Cart Icon -->
+                <button onclick="toggleCartModal(true)" class="relative p-3 bg-bakery-800 hover:bg-bakery-700 text-bakery-200 rounded-full transition-all duration-300 flex items-center justify-center focus:ring-2 focus:ring-bakery-300" aria-label="سلة التسوق">
+                    <i class="fa-solid fa-basket-shopping text-lg"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center scale-0 transition-transform duration-300">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero / Banner Section -->
+    <section class="hero-pattern text-bakery-50 py-16 md:py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-bakery-900 via-transparent to-black opacity-60"></div>
+        <div class="container mx-auto px-4 relative z-10 text-center max-w-3xl">
+            <span class="inline-block bg-bakery-400 text-bakery-900 text-xs md:text-sm font-bold px-4 py-1.5 rounded-full mb-6 tracking-widest uppercase">طازج وهش من الفرن إليك</span>
+            <h2 class="font-amiri text-4xl md:text-6xl font-bold mb-6 text-bakery-200 leading-tight">مرحباً بكم في مخبوزات المزادة</h2>
+            <p class="text-bakery-100 text-sm md:text-lg mb-8 leading-relaxed font-light">ننتقي أفضل المكونات لنقدم لكم تشكيلة فاخرة ومتنوعة من المخبوزات الطازجة، الحلويات اللذيذة، والتوست الصحي المحضر يومياً بأعلى معايير الجودة.</p>
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="#menu-section" class="bg-bakery-300 hover:bg-bakery-200 text-bakery-900 font-bold px-8 py-3.5 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">تصفح قائمتنا اللذيذة</a>
+                <button onclick="scrollToContact()" class="bg-transparent border-2 border-bakery-300 text-bakery-200 hover:bg-bakery-300 hover:text-bakery-900 font-bold px-8 py-3.5 rounded-lg transition-all duration-300">تواصل معنا مباشر</button>
+            </div>
+        </div>
+        <!-- Decorative bottom wave curves -->
+        <div class="absolute bottom-0 left-0 right-0 h-8 bg-bakery-50" style="clip-path: ellipse(60% 100% at 50% 100%);"></div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 py-12">
+        
+        <!-- Search & Filter Controls -->
+        <div id="menu-section" class="bg-white p-6 rounded-2xl shadow-sm border border-bakery-100 mb-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <!-- Search input -->
+                <div class="relative w-full md:w-96">
+                    <span class="absolute inset-y-0 right-0 flex items-center pr-4 text-bakery-400">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="search-input" oninput="filterProducts()" placeholder="ابحث عن منتجك المفضل..." class="w-full pl-4 pr-11 py-3 bg-bakery-50 border border-bakery-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bakery-400 focus:border-transparent text-sm transition-all">
+                </div>
+                
+                <!-- Category Selectors -->
+                <div class="flex flex-wrap gap-2 overflow-x-auto pb-2 md:pb-0" id="category-container">
+                    <button onclick="selectCategory('all')" class="category-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 bg-bakery-600 text-white shadow-md">الكل</button>
+                    <button onclick="selectCategory('bakery')" class="category-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 bg-bakery-100 text-bakery-700 hover:bg-bakery-200">فطائر ومخبوزات</button>
+                    <button onclick="selectCategory('sweets')" class="category-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 bg-bakery-100 text-bakery-700 hover:bg-bakery-200">حلويات وبسكويت</button>
+                    <button onclick="selectCategory('breads')" class="category-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 bg-bakery-100 text-bakery-700 hover:bg-bakery-200">خبز وتوست</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid Container -->
+        <div class="mb-16">
+            <div class="flex items-center space-x-3 space-x-reverse mb-6">
+                <i class="fa-solid fa-cookie-bite text-2xl text-bakery-500"></i>
+                <h3 id="current-category-title" class="font-amiri text-2xl md:text-3xl font-bold text-bakery-800">كل المنتجات المتاحة</h3>
+            </div>
+            
+            <!-- Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Dynamic Content Loaded from JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-bakery-100 shadow-sm max-w-md mx-auto mt-10">
+                <div class="bg-bakery-100 text-bakery-400 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-face-frown text-3xl"></i>
+                </div>
+                <h4 class="text-lg font-bold text-bakery-700 mb-1">عذراً، لم نجد نتائج!</h4>
+                <p class="text-sm text-bakery-400">حاول البحث بكلمة مختلفة أو استكشاف تصنيفات أخرى.</p>
+            </div>
+        </div>
+
+        <!-- Store Features -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-bakery-100 text-center hover:shadow-md transition-all">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-bakery-100 text-bakery-600 text-2xl mb-5">
+                    <i class="fa-solid fa-fire-burner"></i>
+                </div>
+                <h4 class="text-lg font-bold text-bakery-800 mb-2">طازج يومياً</h4>
+                <p class="text-sm text-bakery-500 leading-relaxed">تُخبز منتجاتنا بشكل متكرر على مدار اليوم لتصل إليك دافئة وهشة وتحتفظ بكامل نكهتها الممتازة.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-bakery-100 text-center hover:shadow-md transition-all">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-bakery-100 text-bakery-600 text-2xl mb-5">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <h4 class="text-lg font-bold text-bakery-800 mb-2">جودة ممتازة</h4>
+                <p class="text-sm text-bakery-500 leading-relaxed">نحرص على استخدام أجود أنواع الدقيق، الزبدة الطبيعية، والمكونات المحلية الفاخرة لضمان تجربة مثالية.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-bakery-100 text-center hover:shadow-md transition-all">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-bakery-100 text-bakery-600 text-2xl mb-5">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <h4 class="text-lg font-bold text-bakery-800 mb-2">طلب سهل ومباشر</h4>
+                <p class="text-sm text-bakery-500 leading-relaxed">اجمع طلباتك المفضلة في سلة التسوق ثم أرسلها بضغطة زر واحدة لتجهيزها مسبقاً عبر حسابنا في الواتساب.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Area & Info -->
+    <footer id="contact-section" class="bg-bakery-900 text-bakery-200 pt-16 pb-8 border-t border-bakery-800">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                
+                <!-- About Block -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <div class="bg-bakery-400 text-bakery-900 p-2 rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-wheat-awn text-lg"></i>
+                        </div>
+                        <h4 class="font-amiri text-2xl font-bold text-bakery-50">مخبوزات المزادة</h4>
+                    </div>
+                    <p class="text-sm text-bakery-300 leading-relaxed font-light">
+                        نقدم لكم أرقى الفطائر الشرقية والغربية والحلويات والمخبوزات اللذيذة المحضرة بكل عناية لتزين موائدكم وتسعد أوقاتكم. نسعى دائماً للتميز في الطعم والجودة والتواصل السريع.
+                    </p>
+                </div>
+
+                <!-- Open Hours Block -->
+                <div>
+                    <h4 class="font-bold text-bakery-50 mb-5 pb-2 border-b border-bakery-800 text-lg">ساعات العمل</h4>
+                    <ul class="space-y-3 text-sm text-bakery-300 font-light">
+                        <li class="flex justify-between items-center">
+                            <span>طوال أيام الأسبوع:</span>
+                            <span class="bg-bakery-800 px-3 py-1 rounded text-bakery-200 text-xs">من 6:00 ص إلى 11:30 م</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span>يوم الجمعة:</span>
+                            <span class="bg-bakery-800 px-3 py-1 rounded text-bakery-200 text-xs">من 12:30 م إلى 11:30 م</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Order Flow & Direct Contact -->
+                <div>
+                    <h4 class="font-bold text-bakery-50 mb-5 pb-2 border-b border-bakery-800 text-lg">تواصل معنا سريعاً</h4>
+                    <div class="space-y-4">
+                        <a href="https://wa.me/c/966550044120" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold p-3.5 rounded-xl transition-all duration-300 shadow-md">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <div class="text-right">
+                                <p class="text-[10px] opacity-90 leading-none">تصفح كتالوج المتجر</p>
+                                <p class="text-sm font-semibold">966550044120+</p>
+                            </div>
+                        </a>
+                        <p class="text-xs text-bakery-400 font-light leading-relaxed">
+                            * لتسهيل إتمام الخدمة، استخدم سلة المشتريات التفاعلية المدمجة بالموقع لتحضير رسالة طلبك وإرسالها جاهزة بلمح البصر!
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="pt-8 border-t border-bakery-800 text-center text-xs text-bakery-400">
+                <p>&copy; 2026 مخبوزات المزادة. جميع الحقوق محفوظة.</p>
+                <p class="mt-2 text-[10px] opacity-75">مصمم برعاية وشغف لتقديم أفضل تجربة تسوق إلكتروني.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal (Slide over) -->
+    <div id="cart-modal" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 overflow-hidden">
+            <!-- Modal Overlay background -->
+            <div id="cart-overlay" onclick="toggleCartModal(false)" class="absolute inset-0 bg-black bg-opacity-60 transition-opacity duration-300 ease-in-out opacity-0"></div>
+            
+            <div class="pointer-events-none fixed inset-y-0 left-0 flex max-w-full pr-10">
+                <!-- Sliding Cart Container -->
+                <div id="cart-container" class="pointer-events-auto w-screen max-w-md transform transition-transform duration-300 ease-in-out translate-x-full">
+                    <div class="flex h-full flex-col overflow-y-scroll bg-white shadow-2xl">
+                        
+                        <!-- Header -->
+                        <div class="bg-bakery-900 px-6 py-6 text-white flex items-center justify-between shadow-md">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-basket-shopping text-xl text-bakery-300"></i>
+                                <h3 class="text-lg font-bold font-amiri tracking-wide text-bakery-100">سلة المشتريات</h3>
+                            </div>
+                            <button onclick="toggleCartModal(false)" class="p-2 -m-2 text-bakery-300 hover:text-white rounded-lg focus:outline-none" aria-label="إغلاق السلة">
+                                <i class="fa-solid fa-xmark text-xl"></i>
+                            </button>
+                        </div>
+
+                        <!-- Cart Items List -->
+                        <div class="flex-1 px-4 py-6 sm:px-6">
+                            <div id="cart-items-wrapper" class="space-y-4">
+                                <!-- Cart items dynamically appended here -->
+                            </div>
+                            
+                            <!-- Empty Cart Message -->
+                            <div id="cart-empty-view" class="text-center py-20">
+                                <div class="text-bakery-300 mb-4">
+                                    <i class="fa-solid fa-shopping-bag text-5xl"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-bakery-700">سلتك لا تزال فارغة!</h4>
+                                <p class="text-xs text-bakery-400 mt-1">ابدأ بتصفح قائمتنا الآن وأضف بعض المنتجات اللذيذة إليها.</p>
+                            </div>
+                        </div>
+
+                        <!-- Footer Actions and Calculations -->
+                        <div class="border-t border-bakery-100 bg-bakery-50 px-4 py-6 sm:px-6">
+                            <div class="space-y-3 mb-6">
+                                <div class="flex justify-between text-sm text-bakery-600">
+                                    <span>عدد الأصناف الفريدة:</span>
+                                    <span id="cart-total-count" class="font-bold">0 صنف</span>
+                                </div>
+                                <div class="flex justify-between text-base font-bold text-bakery-900 pt-3 border-t border-bakery-200">
+                                    <span class="font-amiri text-lg">المجموع الإجمالي:</span>
+                                    <span id="cart-grand-total" class="text-bakery-600">0.00 ر.س</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Submit Button to WhatsApp -->
+                            <div class="space-y-3">
+                                <button onclick="checkoutViaWhatsApp()" class="w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#128C7E] text-white py-3.5 px-4 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>إرسال الطلب وإتمام عبر الواتساب</span>
+                                </button>
+                                <button onclick="clearAllCart()" class="w-full text-center text-xs text-red-500 hover:text-red-700 font-semibold py-2 transition-all">
+                                    <i class="fa-solid fa-trash-can mr-1"></i> تفريغ السلة بالكامل
+                                </button>
+                            </div>
+                            
+                            <p class="mt-4 text-[10px] text-center text-bakery-400 font-light">
+                                سيقوم هذا الأكشن بتجميع كافة المشتريات وحساب قيمتها الإجمالية وإعداد رسالة تفصيلية ممتازة لإرسالها للرقم الرسمي للمخبز.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification for Adding Items -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-bakery-800 text-bakery-50 px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 border border-bakery-600 transform translate-y-24 opacity-0 transition-all duration-300">
+        <span class="bg-bakery-400 text-bakery-900 w-6 h-6 rounded-full flex items-center justify-center text-xs">
+            <i class="fa-solid fa-check"></i>
+        </span>
+        <span id="toast-message" class="text-sm font-semibold">تمت الإضافة للسلة بنجاح!</span>
+    </div>
+
+    <!-- Application Script Logic -->
+    <script>
+        // Database of Extracted Bakery Products from Uploaded Images
+        const products = [
+            // Image 1569
+            { id: 1, name: "فطيرة جبن سائل", price: 2.00, category: "bakery", icon: "fa-cookie", desc: "فطيرة طازجة محشوة بالجبن السائل الفاخر والمحبوب" },
+            { id: 2, name: "فطيرة جبن سائل بر", price: 3.00, category: "bakery", icon: "fa-cookie-bite", desc: "خيار صحي غني بالألياف مع الجبن السائل اللذيذ" },
+            { id: 3, name: "كيك رولز شوكولاتة", price: 3.00, category: "sweets", icon: "fa-cake-slice", desc: "كيك رول إسفنجي غني بالشوكولاتة الفاخرة الملتفة" },
+            { id: 4, name: "سلايس كيك برتقال", price: 2.50, category: "sweets", icon: "fa-cake-slice", desc: "شريحة كيك ناعمة بنكهة البرتقال الطبيعية المنعشة" },
+            { id: 5, name: "برجر", price: 3.50, category: "bakery", icon: "fa-bread-slice", desc: "خبز برجر هش ومثالي لكافة وجباتكم المنزلية" },
+            { id: 6, name: "ستروب وافل", price: 9.75, category: "sweets", icon: "fa-stroopwafel", desc: "وافل هولندي رقيق محشو بطبقة غنية من الكراميل السائل" },
+            { id: 7, name: "برجر البطاطس", price: 5.75, category: "bakery", icon: "fa-bread-slice", desc: "خبز برجر فائق الطراوة محضر من دقيق البطاطس المميز" },
+            { id: 8, name: "صامولي حليب", price: 2.50, category: "bakery", icon: "fa-bread-slice", desc: "أصابع خبز الصامولي الطري المعزز بنكهة الحليب الغنية" },
+
+            // Image 1568
+            { id: 9, name: "وافل المزادة", price: 6.00, category: "sweets", icon: "fa-stroopwafel", desc: "وافل مميز ومقرمش بطريقة تحضير المخبز الخاصة" },
+            { id: 10, name: "منقوش لبنة صغير", price: 2.50, category: "bakery", icon: "fa-pizza-slice", desc: "منقوشة صغيرة الحجم مع اللبنة الطازجة واللذيذة" },
+            { id: 11, name: "اقماع", price: 7.75, category: "bakery", icon: "fa-pepper-hot", desc: "أقماع مخبوزة هشة ومحشوة بحشوات شهية ومتنوعة" },
+            { id: 12, name: "صامولي بريوش", price: 4.75, category: "bakery", icon: "fa-bread-slice", desc: "خبز صامولي خفيف ومصنوع من عجينة البريوش الفرنسية الفاخرة" },
+            { id: 13, name: "فطيرة جوز الهند", price: 2.00, category: "bakery", icon: "fa-cookie", desc: "فطيرة شهية يعلوها ويلتف بداخلها جوز الهند اللذيذ المحمص" },
+            { id: 14, name: "بان سويس", price: 3.75, category: "bakery", icon: "fa-cookie-bite", desc: "مخبوزات على الطريقة السويسرية بحشوة الشوكولاتة والكريمة" },
+            { id: 15, name: "فطيرة جبنة حارة", price: 2.00, category: "bakery", icon: "fa-cookie-bite", desc: "لمحبي النكهات القوية، فطيرة بحشوة الجبنة الممزوجة بالفلفل" },
+            { id: 16, name: "بسكوت تمر", price: 2.00, category: "sweets", icon: "fa-cookie", desc: "بسكوت مقرمش خفيف محشو بعجينة التمر الطبيعية الفاخرة" },
+
+            // Image 1572
+            { id: 17, name: "سمسميه", price: 3.75, category: "sweets", icon: "fa-cubes", desc: "مكعبات السمسمية المقرمشة والغنية بالفوائد والمذاق الرائع" },
+            { id: 18, name: "فطائر مشكل", price: 34.50, category: "bakery", icon: "fa-box-open", desc: "تشكيلة غنية ومنوعة من الفطائر الصغيرة المناسبة للجمعات والمناسبات" },
+            { id: 19, name: "توست شوفان", price: 5.75, category: "breads", icon: "fa-bread-slice", desc: "توست صحي ومغذي مصنوع من دقيق حبوب الشوفان الكاملة" },
+            { id: 20, name: "خبز اللوز", price: 14.75, category: "breads", icon: "fa-bread-slice", desc: "خبز مميز وصحي وخفيف بديل الدقيق ومناسب للعديد من الأنظمة الغذائية" },
+            { id: 21, name: "خبز شعير", price: 2.00, category: "breads", icon: "fa-bread-slice", desc: "خبز الشعير البلدي الغني بالألياف والفوائد الطبيعية" },
+            { id: 22, name: "بوكس سينابون", price: 32.50, category: "sweets", icon: "fa-box-open", desc: "بوكس يحتوي على لفائف السينابون الفاخرة بصوصات منوعة (9 أو 12 حبة)" },
+            { id: 23, name: "شابورة توست ابيض", price: 8.00, category: "breads", icon: "fa-scroll", desc: "شابورة توست مقرمشة ومحمصة ومثالية للغموس مع الشاي" }
+        ];
+
+        // Global State variables
+        let cart = [];
+        let selectedCategory = 'all';
+        let searchQuery = '';
+
+        // Initial Loading
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartBadge();
+        });
+
+        // Function to render products in the main grid
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            grid.innerHTML = '';
+
+            // Filter logic
+            const filtered = products.filter(p => {
+                const matchesCategory = (selectedCategory === 'all' || p.category === selectedCategory);
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                      p.desc.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl p-4 border border-bakery-100 shadow-sm hover:shadow-xl hover:border-bakery-300 transition-all duration-300 flex flex-col justify-between group";
+                
+                card.innerHTML = `
+                    <div>
+                        <!-- Product Icon Badge inside creative visual slot -->
+                        <div class="h-44 w-full bg-gradient-to-br from-bakery-100 to-bakery-50 rounded-xl flex flex-col items-center justify-center relative mb-4 overflow-hidden border border-bakery-100/50">
+                            <!-- Floating Category Tag -->
+                            <span class="absolute top-3 right-3 text-[10px] font-bold px-2.5 py-1 bg-bakery-900/10 text-bakery-800 rounded-full">
+                                ${getCategoryName(p.category)}
+                            </span>
+                            
+                            <!-- Visual Icon Placeholder mimicking product look and feel -->
+                            <div class="text-bakery-400 group-hover:text-bakery-600 transition-colors duration-300 transform group-hover:scale-110 duration-300">
+                                <i class="fa-solid ${p.icon} text-6xl"></i>
+                            </div>
+                            
+                            <!-- Simple Graphic Detail -->
+                            <div class="absolute bottom-2 left-2 flex gap-1">
+                                <span class="w-2 h-2 bg-bakery-300 rounded-full opacity-50"></span>
+                                <span class="w-1.5 h-1.5 bg-bakery-400 rounded-full opacity-50"></span>
+                            </div>
+                        </div>
+
+                        <!-- Product Meta Information -->
+                        <div class="text-right">
+                            <h4 class="font-bold text-bakery-800 text-lg mb-1.5 line-clamp-1">${p.name}</h4>
+                            <p class="text-xs text-bakery-500 line-clamp-2 min-h-[32px] leading-relaxed mb-3">${p.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- Bottom CTA and Pricing -->
+                    <div class="border-t border-bakery-50 pt-3 mt-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-bakery-400 block leading-none">السعر</span>
+                            <span class="text-base font-extrabold text-bakery-700 font-mono">${p.price.toFixed(2)} <span class="text-xs font-normal">ر.س</span></span>
+                        </div>
+                        
+                        <button onclick="addToCart(${p.id})" class="bg-bakery-100 hover:bg-bakery-600 text-bakery-700 hover:text-white p-2.5 rounded-xl transition-all duration-300 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-bakery-300" aria-label="أضف إلى السلة">
+                            <i class="fa-solid fa-cart-plus text-base"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Helper translation for tags
+        function getCategoryName(key) {
+            switch(key) {
+                case 'bakery': return 'مخبوزات وفطائر';
+                case 'sweets': return 'حلويات وبسكويت';
+                case 'breads': return 'خبز وتوست';
+                default: return 'منوعات';
+            }
+        }
+
+        // Action Category Select
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            
+            // Adjust categories styling visually
+            const buttons = document.querySelectorAll('#category-container button');
+            buttons.forEach(btn => {
+                btn.className = "category-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 bg-bakery-100 text-bakery-700 hover:bg-bakery-200";
+            });
+
+            // Target the active button and color it differently
+            const activeBtn = event.currentTarget;
+            activeBtn.className = "category-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 bg-bakery-600 text-white shadow-md";
+
+            // Title Update
+            const titleElement = document.getElementById('current-category-title');
+            if(cat === 'all') titleElement.innerText = "كل المنتجات المتاحة";
+            if(cat === 'bakery') titleElement.innerText = "الفطائر والمخبوزات الطازجة";
+            if(cat === 'sweets') titleElement.innerText = "الحلويات والبسكويت الشهي";
+            if(cat === 'breads') titleElement.innerText = "أنواع الخبز والتوست المميز";
+
+            renderProducts();
+        }
+
+        // Search text filter
+        function filterProducts() {
+            searchQuery = document.getElementById('search-input').value;
+            renderProducts();
+        }
+
+        // Toast Helper
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toast-message');
+            msg.innerText = message;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2500);
+        }
+
+        // Cart State & Operations
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartBadge();
+            renderCartItems();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`);
+        }
+
+        function updateCartQuantity(productId, delta) {
+            const item = cart.find(item => item.id === productId);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(item => item.id !== productId);
+            }
+
+            updateCartBadge();
+            renderCartItems();
+        }
+
+        function removeCartItem(productId) {
+            const item = cart.find(item => item.id === productId);
+            cart = cart.filter(item => item.id !== productId);
+            updateCartBadge();
+            renderCartItems();
+            if (item) {
+                showToast(`تمت إزالة "${item.name}" من السلة`);
+            }
+        }
+
+        function clearAllCart() {
+            if (cart.length === 0) return;
+            cart = [];
+            updateCartBadge();
+            renderCartItems();
+            showToast("تم تفريغ سلة المشتريات بالكامل");
+        }
+
+        function updateCartBadge() {
+            const badge = document.getElementById('cart-badge');
+            const totalQty = cart.reduce((total, item) => total + item.qty, 0);
+            
+            badge.innerText = totalQty;
+            if (totalQty > 0) {
+                badge.classList.remove('scale-0');
+                badge.classList.add('scale-100');
+            } else {
+                badge.classList.remove('scale-100');
+                badge.classList.add('scale-0');
+            }
+        }
+
+        function renderCartItems() {
+            const wrapper = document.getElementById('cart-items-wrapper');
+            const emptyView = document.getElementById('cart-empty-view');
+            const totalCountEl = document.getElementById('cart-total-count');
+            const grandTotalEl = document.getElementById('cart-grand-total');
+
+            wrapper.innerHTML = '';
+
+            if (cart.length === 0) {
+                emptyView.classList.remove('hidden');
+                totalCountEl.innerText = '0 صنف';
+                grandTotalEl.innerText = '0.00 ر.س';
+                return;
+            }
+
+            emptyView.classList.add('hidden');
+            let grandTotal = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                grandTotal += itemTotal;
+
+                const row = document.createElement('div');
+                row.className = "flex items-center justify-between p-3.5 bg-bakery-50 rounded-xl border border-bakery-100 gap-3";
+                row.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="bg-bakery-200 text-bakery-800 w-10 h-10 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid ${item.icon} text-lg"></i>
+                        </div>
+                        <div class="text-right">
+                            <h5 class="text-sm font-bold text-bakery-800 line-clamp-1">${item.name}</h5>
+                            <span class="text-xs text-bakery-500 font-mono">${item.price.toFixed(2)} ر.س</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <!-- Qty controllers -->
+                        <div class="flex items-center bg-white border border-bakery-200 rounded-lg overflow-hidden shadow-sm">
+                            <button onclick="updateCartQuantity(${item.id}, 1)" class="px-2 py-1 text-bakery-600 hover:bg-bakery-100 transition-colors">
+                                <i class="fa-solid fa-plus text-[10px]"></i>
+                            </button>
+                            <span class="px-2.5 text-xs font-bold text-bakery-800 font-mono">${item.qty}</span>
+                            <button onclick="updateCartQuantity(${item.id}, -1)" class="px-2 py-1 text-bakery-600 hover:bg-bakery-100 transition-colors">
+                                <i class="fa-solid fa-minus text-[10px]"></i>
+                            </button>
+                        </div>
+
+                        <!-- Price summary & Delete -->
+                        <div class="text-left flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-bakery-700 font-mono w-16 text-left">${itemTotal.toFixed(2)} ر.س</span>
+                            <button onclick="removeCartItem(${item.id})" class="text-red-400 hover:text-red-600 p-1.5 rounded transition-all">
+                                <i class="fa-solid fa-trash-can text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                wrapper.appendChild(row);
+            });
+
+            totalCountEl.innerText = `${cart.length} صنف`;
+            grandTotalEl.innerText = `${grandTotal.toFixed(2)} ر.س`;
+        }
+
+        // Modal Open / Close Slider toggle
+        function toggleCartModal(isOpen) {
+            const modal = document.getElementById('cart-modal');
+            const overlay = document.getElementById('cart-overlay');
+            const container = document.getElementById('cart-container');
+
+            if (isOpen) {
+                modal.classList.remove('hidden');
+                // Allow flow to take hold before animation
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    overlay.classList.add('opacity-100');
+                    container.classList.remove('translate-x-full');
+                    container.classList.add('translate-x-0');
+                }, 50);
+            } else {
+                overlay.classList.remove('opacity-100');
+                overlay.classList.add('opacity-0');
+                container.classList.remove('translate-x-0');
+                container.classList.add('translate-x-full');
+                
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // Direct Scroll to Footer Contact
+        function scrollToContact() {
+            document.getElementById('contact-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // WhatsApp Checkout Integration (Generates structured message)
+        function checkoutViaWhatsApp() {
+            if (cart.length === 0) {
+                showToast("الرجاء إضافة بعض المنتجات للسلة أولاً!");
+                return;
+            }
+
+            const phone = "966550044120";
+            let message = "مرحباً *مخبوزات المزادة*، أود تقديم طلب جديد من خلال موقعكم الإلكتروني:\n\n";
+            let grandTotal = 0;
+
+            cart.forEach((item, index) => {
+                const totalItemPrice = item.price * item.qty;
+                grandTotal += totalItemPrice;
+                message += `${index + 1}. *${item.name}* (${item.qty} حبات) | السعر: ${totalItemPrice.toFixed(2)} ر.س\n`;
+            });
+
+            message += `\n----------------------------------\n`;
+            message += `💰 *المجموع الإجمالي*: ${grandTotal.toFixed(2)} ر.س\n`;
+            message += `📅 *تاريخ الطلب*: ${new Date().toLocaleDateString('ar-SA')} | ${new Date().toLocaleTimeString('ar-SA', {hour: '2-digit', minute:'2-digit'})}\n\n`;
+            message += `يرجى مراجعة وتجهيز الطلب للتسليم وتأكيد الاستلام. شكراً لكم!`;
+
+            const encodedText = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${phone}?text=${encodedText}`;
+
+            // Redirect in a new tab
+            window.open(waUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
